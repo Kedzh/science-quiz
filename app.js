@@ -5,8 +5,8 @@
 
 const ROUND_SIZE = 10;
 
-/* URL веб-приложения Google Apps Script. Вставьте сюда свой адрес после развёртывания.
-   Пока пусто — викторина работает без отправки данных. */
+/* URL веб-приложения Google Apps Script для записи результатов в Таблицу.
+   Если оставить пустым — викторина работает без отправки данных. */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyMAL5NkxLxPAeEnyDDsFMvcMCzFFQqZg3gUEUMQiGHDU044IIlyjEpbKUP0DHsWsgEwg/exec';
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
