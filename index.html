@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Викторина: Математика • Информатика • Физика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <p class="tagline">Интерактивная викторина</p>
+      <h1>Наука в движении</h1>
+      <p class="subtitle">Математика · Информатика · Физика — с визуализацией и анимацией</p>
+      <p class="user-chip" id="user-chip" hidden></p>
+    </header>
+
+    <!-- Start screen -->
+    <section class="card screen active" id="screen-start">
+      <div class="card-inner">
+        <div class="start-visual" aria-hidden="true">
+          <div class="float-icon fi-math">∑</div>
+          <div class="float-icon fi-cs">&lt;/&gt;</div>
+          <div class="float-icon fi-phys">⚡</div>
+        </div>
+        <h2>Готовы проверить знания?</h2>
+        <p class="muted">Вопросы перемешаны по трём предметам. Каждый вопрос сопровождается мини-визуализацией.</p>
+        <div class="start-meta">
+          <div class="meta-chip"><span class="dot dot-math"></span> Математика</div>
+          <div class="meta-chip"><span class="dot dot-cs"></span> Информатика</div>
+          <div class="meta-chip"><span class="dot dot-phys"></span> Физика</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          Начать викторину
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Registration screen -->
+    <section class="card screen" id="screen-register">
+      <div class="card-inner">
+        <p class="setup-kicker">Шаг 1 · Регистрация</p>
+        <h2>Кто играет?</h2>
+        <p class="muted">Представьтесь — результаты будут подписаны вашим именем.</p>
+
+        <form class="register-form" id="register-form" novalidate>
+          <label class="field">
+            <span class="field-label">Имя</span>
+            <input type="text" id="in-first" name="firstName" placeholder="Например, Иван" autocomplete="given-name" maxlength="30" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Фамилия</span>
+            <input type="text" id="in-last" name="lastName" placeholder="Например, Петров" autocomplete="family-name" maxlength="30" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Класс</span>
+            <select id="in-grade" name="grade" required>
+              <option value="">Выберите класс</option>
+              <option value="5">5 класс</option>
+              <option value="6">6 класс</option>
+              <option value="7">7 класс</option>
+              <option value="8">8 класс</option>
+              <option value="9">9 класс</option>
+              <option value="10">10 класс</option>
+              <option value="11">11 класс</option>
+            </select>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary" id="btn-register">
+            Продолжить
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Setup screen -->
+    <section class="card screen" id="screen-setup">
+      <div class="card-inner">
+        <p class="setup-kicker">Настройте раунд</p>
+        <h2>Класс · Предмет · Сложность</h2>
+        <p class="muted">Вопросы создаются прямо по ходу викторины — каждый раунд уникален.</p>
+
+        <div class="setup-group">
+          <p class="setup-label"><span class="setup-step">1</span> Класс</p>
+          <div class="setup-options" id="opt-grade"></div>
+        </div>
+
+        <div class="setup-group">
+          <p class="setup-label"><span class="setup-step">2</span> Предмет</p>
+          <div class="setup-options" id="opt-subject"></div>
+        </div>
+
+        <div class="setup-group">
+          <p class="setup-label"><span class="setup-step">3</span> Сложность</p>
+          <div class="setup-options" id="opt-difficulty"></div>
+        </div>
+
+        <div class="setup-hint" id="setup-hint"></div>
+        <button class="btn btn-primary" id="btn-begin">
+          Начать раунд · 10 вопросов
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz screen -->
+    <section class="card screen" id="screen-quiz">
+      <div class="card-inner">
+        <div class="quiz-top">
+          <div class="progress-info">
+            <span class="progress-label">Вопрос <span id="q-num">1</span> / <span id="q-total">10</span></span>
+            <span class="quiz-context" id="q-context">7 класс · Лёгкий</span>
+            <span class="subject-badge" id="q-subject">Математика</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-question-col">
+            <h3 class="question-text" id="q-text">…</h3>
+            <div class="answers" id="answers"></div>
+            <p class="answer-feedback" id="answer-feedback"></p>
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="btn-next" disabled>Далее →</button>
+            </div>
+          </div>
+          <div class="quiz-visual-col">
+            <div class="visual-box" id="visual-box">
+              <!-- dynamic visualization -->
+            </div>
+            <p class="visual-caption" id="visual-caption">Визуализация к вопросу</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result screen -->
+    <section class="card screen" id="screen-result">
+      <div class="card-inner result-inner">
+        <div class="result-emoji" id="result-emoji">🎉</div>
+        <h2 id="result-title">Отличный результат!</h2>
+        <p class="result-score">Ваш счёт: <strong id="result-score">0</strong> / <span id="result-total">10</span></p>
+        <p class="result-player" id="result-player"></p>
+        <p class="quiz-context" id="result-context"></p>
+        <p class="muted" id="result-msg">…</p>
+        <div class="result-breakdown" id="result-breakdown"></div>
+        <button class="btn btn-secondary" id="btn-setup">Изменить настройки</button>
+        <button class="btn btn-secondary" id="btn-player">Другой игрок</button>
+        <button class="btn btn-primary" id="btn-restart">
+          Пройти ещё раз
+          <span class="btn-arrow">↻</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Сделано с ❤️ для практики</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
