@@ -7,7 +7,7 @@ const ROUND_SIZE = 10;
 
 /* URL веб-приложения Google Apps Script. Вставьте сюда свой адрес после развёртывания.
    Пока пусто — викторина работает без отправки данных. */
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyMAL5NkxLxPAeEnyDDsFMvcMCzFFQqZg3gUEUMQiGHDU044IIlyjEpbKUP0DHsWsgEwg/exec';
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
 const DIFFICULTIES = [
@@ -628,7 +628,7 @@ function nextQuestion() {
 
 /* Отправка результата в Google Таблицу (если настроен endpoint) */
 function sendResultToSheet() {
-  if (!SHEET_URL) return;
+  if (!SHEET_URL || typeof fetch !== 'function') return;
   const payload = {
     firstName: player.first,
     lastName: player.last,
