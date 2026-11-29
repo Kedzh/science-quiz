@@ -253,16 +253,16 @@ const TOPICS = {
       return { text, correct, wrongs: numWrongs(correct, k), visual: 'balance', vdata: {},
         caption: 'Линейные уравнения', explain: 'Соберите члены с x слева, остальные — справа.' };
     }},
-    { id: 'geometry', min: 7, max: 10, gen(k) {
+    { id: 'geometry', min: 7, max: 9, gen(k, grade) {
       const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15]];
       let correct, text, vdata, visual;
-      if (k === 1) {
+      if (grade === 7 || k === 2) {
+        const b = ri(2, 20) * 2, h = ri(2, 20); correct = b * h / 2; visual = 'triangle';
+        text = `Основание треугольника ${b}, высота ${h}. Найдите площадь.`; vdata = {};
+      } else if (k === 1) {
         const [a, b, c] = pick(triples); correct = c; visual = 'pythagoras';
         text = `Катеты прямоугольного треугольника ${a} и ${b}. Найдите гипотенузу.`;
         vdata = {};
-      } else if (k === 2) {
-        const b = ri(2, 20) * 2, h = ri(2, 20); correct = b * h / 2; visual = 'triangle';
-        text = `Основание треугольника ${b}, высота ${h}. Найдите площадь.`; vdata = {};
       } else {
         const a = ri(20, 80), b = ri(20, 80); correct = 180 - a - b; visual = 'triangle';
         text = `Два угла треугольника ${a}° и ${b}°. Найдите третий угол.`; vdata = {};
@@ -281,7 +281,7 @@ const TOPICS = {
     }},
     { id: 'func', min: 10, max: 11, gen(k) {
       let correct, text, wrongs;
-      if (k === 1) { const n = ri(1, 12); correct = 2 * n; text = `Найдите f′(${n}), если f(x) = x²`; wrongs = numWrongs(correct, k); }
+      if (k === 1) { correct = 3; text = 'Чему равно log₂(8)?'; wrongs = numWrongs(correct, k); }
       else if (k === 2) { const n = ri(2, 10); correct = n; text = `Чему равно log₂(2^${n})?`; wrongs = numWrongs(correct, k); }
       else {
         const pairs = [['sin', 30, '1/2'], ['cos', 60, '1/2'], ['sin', 90, '1'], ['cos', 0, '1'], ['tg', 45, '1']];
@@ -294,7 +294,7 @@ const TOPICS = {
   ],
 
   cs: [
-    { id: 'bits', min: 5, max: 7, gen(k) {
+    { id: 'bits', min: 7, max: 7, gen(k) {
       let correct, text;
       if (k === 1) { correct = 8; text = 'Сколько бит в одном байте?'; }
       else if (k === 2) { const n = ri(2, 16); correct = n * 1024; text = `Сколько байт в ${n} КБ (1 КБ = 1024 байт)?`; }
@@ -302,7 +302,7 @@ const TOPICS = {
       return { text, correct, wrongs: numWrongs(correct, k).map(Math.abs), visual: 'byte', vdata: {},
         caption: 'Биты и байты', explain: '1 байт = 8 бит; n бит дают 2ⁿ комбинаций.' };
     }},
-    { id: 'binary', min: 6, max: 9, gen(k) {
+    { id: 'binary', min: 7, max: 10, gen(k) {
       let correct, text, bits;
       if (k === 1) { const n = ri(1, 15); bits = n.toString(2).padStart(4, '0'); correct = n; text = `Чему равно двоичное число ${bits}?`; }
       else if (k === 2) { const n = ri(1, 31); bits = n.toString(2); correct = bits; text = `Запишите число ${n} в двоичной системе.`; }
@@ -312,7 +312,7 @@ const TOPICS = {
       return { text, correct, wrongs, visual: 'binary', vdata: {},
         caption: 'Двоичная система', explain: 'Разряды двоичного числа — степени двойки.' };
     }},
-    { id: 'logic', min: 6, max: 9, gen(k) {
+    { id: 'logic', min: 7, max: 9, gen(k) {
       let correct, text, wrongs;
       if (k === 1) {
         const A = pick([true, false]), B = pick([true, false]);
@@ -364,7 +364,7 @@ const TOPICS = {
   ],
 
   phys: [
-    { id: 'speed', min: 7, max: 9, gen(k) {
+    { id: 'speed', min: 7, max: 10, gen(k) {
       let correct, text;
       if (k === 1) { const v = ri(10, 80), t = ri(2, 9); correct = v * t; text = `Скорость ${v} км/ч, время ${t} ч. Найдите путь.`; }
       else if (k === 2) { const s = ri(10, 90) * 10, t = ri(2, 10); correct = s / t; text = `Путь ${s} км за ${t} ч. Найдите скорость.`; }
@@ -380,7 +380,7 @@ const TOPICS = {
       return { text, correct, wrongs: numWrongs(correct, k), visual: 'density', vdata: {},
         caption: 'Плотность', explain: 'ρ = m / V.' };
     }},
-    { id: 'force', min: 8, max: 10, gen(k) {
+    { id: 'force', min: 7, max: 10, gen(k) {
       let correct, text;
       if (k === 1) { const m = ri(2, 20), a = ri(2, 10); correct = m * a; text = `Масса ${m} кг, ускорение ${a} м/с². Найдите силу.`; }
       else if (k === 2) { const F = ri(10, 200), m = ri(2, 20); correct = F / m; text = `Сила ${F} Н, масса ${m} кг. Найдите ускорение.`; }
@@ -416,6 +416,202 @@ const TOPICS = {
     }},
   ],
 };
+
+/* ---------- Дополнительные темы по рабочим программам ---------- */
+const EXTRA_TOPICS = {
+  math: [
+    { id: 'geom_basic', min: 5, max: 5, gen(k) {
+      if (k === 1) return { text: 'Чему равен прямой угол?', correct: '90°', wrongs: ['45°', '180°', '360°'],
+        visual: 'triangle', vdata: {}, caption: 'Углы', explain: 'Прямой угол равен 90°.' };
+      if (k === 2) { const a = ri(2, 12), b = ri(2, 12); return { text: `Периметр прямоугольника со сторонами ${a} и ${b} см?`, correct: 2 * (a + b), wrongs: numWrongs(2 * (a + b), k), visual: 'numberline', vdata: {}, caption: 'Периметр', explain: 'P = 2(a + b).' }; }
+      const n = ri(3, 12); return { text: `Периметр квадрата со стороной ${n} см?`, correct: 4 * n, wrongs: numWrongs(4 * n, k), visual: 'numberline', vdata: {}, caption: 'Периметр', explain: 'P = 4a.' };
+    }},
+    { id: 'fraction_notion', min: 5, max: 5, gen(k) {
+      const b = ri(5, 12), a = ri(1, b - 1);
+      if (k === 1) return { text: `Дробь ${a}/${b} — какая?`, correct: 'правильная', wrongs: ['неправильная', 'целая', 'смешанная'], visual: 'fraction', vdata: {}, caption: 'Дроби', explain: 'У правильной дроби числитель меньше знаменателя.' };
+      if (k === 2) return { text: `Сколько ${b}-х долей в дроби ${a}/${b}?`, correct: a, wrongs: numWrongs(a, k).map(Math.abs), visual: 'fraction', vdata: {}, caption: 'Дроби', explain: 'Знаменатель показывает число долей.' };
+      const c = ri(a + 1, b - 1) || (a + 1 <= b - 1 ? a + 1 : b);
+      return { text: `Какая дробь больше: ${a}/${b} или ${c}/${b}?`, correct: `${c}/${b}`, wrongs: [`${a}/${b}`, `${b}/${a}`, 'равны'], visual: 'fraction', vdata: {}, caption: 'Дроби', explain: 'При равных знаменателях больше дробь с большим числителем.' };
+    }},
+    { id: 'proportion', min: 6, max: 6, gen(k) {
+      const d = ri(2, 9), q = ri(2, 9);
+      if (k === 1) return { text: `Решите пропорцию: x/${d} = ${q}`, correct: d * q, wrongs: numWrongs(d * q, k), visual: 'balance', vdata: {}, caption: 'Пропорции', explain: 'x = d · q.' };
+      if (k === 2) { const a = ri(2, 9), b = ri(2, 9); return { text: `Найдите отношение ${a * b} к ${b}`, correct: a, wrongs: numWrongs(a, k), visual: 'balance', vdata: {}, caption: 'Отношения', explain: 'Разделите одно число на другое.' }; }
+      const a = ri(2, 9), m = ri(2, 6), c = ri(2, 6); return { text: `Решите пропорцию: ${a}/${c} = x/${c * m}`, correct: a * m, wrongs: numWrongs(a * m, k), visual: 'balance', vdata: {}, caption: 'Пропорции', explain: 'Крайние члены пропорции равны произведению средних.' };
+    }},
+    { id: 'rational', min: 7, max: 7, gen(k) {
+      const a = ri(5, 20), b = ri(2, 15), c = ri(2, 9);
+      if (k === 1) return { text: `Вычислите: −${a} + ${a + b}`, correct: b, wrongs: numWrongs(b, k).map(Math.abs), visual: 'numberline', vdata: {}, caption: 'Рациональные числа', explain: 'Складывайте числа с разными знаками по правилу знаков.' };
+      if (k === 2) return { text: `Вычислите: ${c} · (−${b})`, correct: -c * b, wrongs: numWrongs(-c * b, k), visual: 'numberline', vdata: {}, caption: 'Рациональные числа', explain: 'Произведение положительного и отрицательного чисел отрицательно.' };
+      return { text: `Вычислите: (−${a}) · (−${c}) + ${b}`, correct: a * c + b, wrongs: numWrongs(a * c + b, k), visual: 'numberline', vdata: {}, caption: 'Рациональные числа', explain: 'Произведение двух отрицательных чисел положительно.' };
+    }},
+    { id: 'power', min: 7, max: 7, gen(k) {
+      const a = ri(2, 9), m = ri(2, 5), n = ri(2, 5);
+      if (k === 1) return { text: `Вычислите: 2^${m}`, correct: 2 ** m, wrongs: numWrongs(2 ** m, k), visual: 'numberline', vdata: {}, caption: 'Степени', explain: '2^n — это 2, умноженное само на себя n раз.' };
+      if (k === 2) return { text: `a^${m} · a^${n} = a^?`, correct: m + n, wrongs: numWrongs(m + n, k), visual: 'numberline', vdata: {}, caption: 'Степени', explain: 'При умножении степеней показатели складываются.' };
+      return { text: `(a^${m})^${n} = a^?`, correct: m * n, wrongs: numWrongs(m * n, k), visual: 'numberline', vdata: {}, caption: 'Степени', explain: 'При возведении степени в степень показатели умножаются.' };
+    }},
+    { id: 'sqrt', min: 8, max: 10, gen(k) {
+      const a = ri(2, 12), b = ri(2, 12);
+      if (k === 1) return { text: `Вычислите: √${a * a}`, correct: a, wrongs: numWrongs(a, k).map(Math.abs), visual: 'numberline', vdata: {}, caption: 'Квадратные корни', explain: '√a² = a при a ≥ 0.' };
+      if (k === 2) return { text: `Решите уравнение x² = ${a * a}. Найдите положительный корень.`, correct: a, wrongs: numWrongs(a, k).map(Math.abs), visual: 'parabola', vdata: {}, caption: 'Квадратные корни', explain: 'Положительный корень из a² равен a.' };
+      const c = ri(2, 9); return { text: `Вычислите: √${a * a} · √${c * c}`, correct: a * c, wrongs: numWrongs(a * c, k), visual: 'numberline', vdata: {}, caption: 'Квадратные корни', explain: '√a · √b = √(a·b).' };
+    }},
+    { id: 'algfrac', min: 8, max: 8, gen(k) {
+      const a = ri(2, 12); let b = ri(2, 12); if (b === a) b = a === 12 ? 11 : a + 1;
+      if (k === 1) return { text: `При каком значении x дробь 1/(x − ${a}) не определена?`, correct: a, wrongs: numWrongs(a, k).map(Math.abs), visual: 'fraction', vdata: {}, caption: 'Алгебраические дроби', explain: 'Знаменатель не может быть равен нулю.' };
+      if (k === 2) return { text: `Сократите дробь (${a}x)/(${b}x)`, correct: `${a}/${b}`, wrongs: [`${b}/${a}`, `${a * b}x`, 'не сокращается'], visual: 'fraction', vdata: {}, caption: 'Алгебраические дроби', explain: 'Сократите общий множитель x.' };
+      return { text: `Сколько значений x исключено из ОДЗ дроби 1/((x − ${a})(x − ${b}))?`, correct: a === b ? 1 : 2, wrongs: ['0', '1', '3'], visual: 'fraction', vdata: {}, caption: 'ОДЗ', explain: 'Исключаются значения, обращающие знаменатель в нуль.' };
+    }},
+    { id: 'quadprops', min: 8, max: 8, gen(k) {
+      const data = [
+        ['Чему равна сумма углов параллелограмма?', '360°', ['180°', '90°', '270°']],
+        ['Противоположные стороны параллелограмма…', 'равны', ['paralleльны и равны', 'перпендикулярны', 'равны только у квадрата']],
+        ['Диагонали прямоугольника…', 'равны', ['перпендикулярны', 'равны только у квадрата', 'не пересекаются']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'triangle', vdata: {}, caption: 'Четырёхугольники', explain: 'Свойства параллелограмма и прямоугольника.' };
+    }},
+    { id: 'system', min: 9, max: 9, gen(k) {
+      const x = ri(2, 9), y = ri(2, 9), s = x + y, d = x - y;
+      if (k === 2) return { text: `Решите систему: x + y = ${s}, x − y = ${d}. Найдите y.`, correct: y, wrongs: numWrongs(y, k), visual: 'balance', vdata: {}, caption: 'Системы уравнений', explain: 'Сложите уравнения, чтобы найти x, затем вычтите.' };
+      if (k === 3) return { text: `Решите систему: x + y = ${s}, x − y = ${d}. Найдите x.`, correct: x, wrongs: numWrongs(x, k), visual: 'balance', vdata: {}, caption: 'Системы уравнений', explain: 'x = (s + d)/2.' };
+      return { text: `Решите систему: x + y = ${s}, x − y = ${d}. Найдите x.`, correct: x, wrongs: numWrongs(x, k), visual: 'balance', vdata: {}, caption: 'Системы уравнений', explain: 'Сложите оба уравнения.' };
+    }},
+    { id: 'abs', min: 10, max: 10, gen(k) {
+      const a = ri(2, 15);
+      if (k === 1) return { text: `Чему равно |−${a}|?`, correct: a, wrongs: numWrongs(a, k).map(Math.abs), visual: 'numberline', vdata: {}, caption: 'Модуль', explain: 'Модуль — расстояние от нуля, всегда неотрицателен.' };
+      if (k === 2) return { text: `Сколько решений имеет уравнение |x| = ${a}?`, correct: 2, wrongs: ['0', '1', '3'], visual: 'numberline', vdata: {}, caption: 'Модуль', explain: 'Два решения: x = a и x = −a.' };
+      const b = ri(2, 9); return { text: `Чему равна сумма корней уравнения |x − ${a}| = ${b}?`, correct: 2 * a, wrongs: numWrongs(2 * a, k), visual: 'numberline', vdata: {}, caption: 'Модуль', explain: 'Корни a+b и a−b, их сумма 2a.' };
+    }},
+    { id: 'func_basics', min: 10, max: 10, gen(k) {
+      const data = [
+        ['Какова область определения функции y = 1/x?', 'x ≠ 0', ['x > 0', 'все числа', 'x ≥ 0']],
+        ['Функция y = x² — чётная?', 'да', ['нет', 'не определено', 'только при x > 0']],
+        ['Функция y = 2x возрастает?', 'да', ['нет', 'убывает', 'постоянна']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'parabola', vdata: {}, caption: 'Функции', explain: 'Основные свойства функций.' };
+    }},
+    { id: 'exp', min: 11, max: 11, gen(k) {
+      const a = pick([2, 3, 4, 5]), n = ri(2, 5);
+      if (k === 1) return { text: `Решите уравнение ${a}^x = ${a ** n}`, correct: n, wrongs: numWrongs(n, k), visual: 'numberline', vdata: {}, caption: 'Показательные уравнения', explain: 'Основания одинаковы, значит показатели равны.' };
+      if (k === 2) return { text: `Вычислите log_${a}(${a ** n})`, correct: n, wrongs: numWrongs(n, k), visual: 'parabola', vdata: {}, caption: 'Логарифмы', explain: 'log_a(a^n) = n.' };
+      return { text: `Чему равно ${a}^0?`, correct: 1, wrongs: ['0', String(a), 'не определено'], visual: 'numberline', vdata: {}, caption: 'Степень', explain: 'Любое ненулевое число в нулевой степени равно 1.' };
+    }},
+    { id: 'stereo', min: 11, max: 11, gen(k) {
+      const data = [
+        ['Сколько оснований у цилиндра?', '2', ['1', '3', '0']],
+        ['Сколько оснований у конуса?', '1', ['2', '0', '3']],
+        ['Фигура вращения прямоугольника вокруг стороны — это…', 'цилиндр', ['конус', 'сфера', 'пирамида']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'triangle', vdata: {}, caption: 'Тела вращения', explain: 'У цилиндра два основания, у конуса одно.' };
+    }},
+  ],
+
+  cs: [
+    { id: 'cs_basics', min: 7, max: 7, gen(k) {
+      const data = [
+        ['Какое расширение обычно имеет архив?', '.zip', ['.exe', '.txt', '.jpg']],
+        ['Для защиты от вирусов используется…', 'антивирус', ['архиватор', 'браузер', 'редактор']],
+        ['Что такое файловая система?', 'способ организации файлов и папок', ['программа для расчётов', 'тип процессора', 'язык программирования']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'database', vdata: {}, caption: 'Компьютер и файлы', explain: 'Базовые сведения о компьютере и программном обеспечении.' };
+    }},
+    { id: 'cs_info', min: 10, max: 10, gen(k) {
+      const v = ri(2, 12), t = ri(2, 6);
+      if (k === 1) return { text: `Скорость передачи ${v} Мбит/с. Сколько мегабит передано за ${t} с?`, correct: v * t, wrongs: numWrongs(v * t, k), visual: 'binary', vdata: {}, caption: 'Измерение информации', explain: 'Объём = скорость · время.' };
+      if (k === 2) return { text: 'Сколько КБ в 1 МБ (1 КБ = 1024 байт)?', correct: 1024, wrongs: ['1000', '100', '2048'], visual: 'byte', vdata: {}, caption: 'Единицы информации', explain: '1 МБ = 1024 КБ.' };
+      const n = ri(5, 40); return { text: `Сообщение из ${n} символов в 8-битной кодировке. Сколько бит?`, correct: n * 8, wrongs: numWrongs(n * 8, k), visual: 'binary', vdata: {}, caption: 'Кодирование', explain: 'Один символ = 8 бит.' };
+    }},
+    { id: 'network', min: 11, max: 11, gen(k) {
+      const data = [
+        ['Что такое IP-адрес?', 'адрес устройства в сети', ['пароль пользователя', 'имя файла', 'тип кабеля']],
+        ['Для чего служит DNS?', 'преобразует имена в IP-адреса', ['сжимает файлы', 'шифрует данные', 'ускоряет процессор']],
+        ['Что такое поисковый запрос?', 'ключевые слова для поиска', ['адрес сайта', 'имя браузера', 'тип протокола']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'database', vdata: {}, caption: 'Сети и Интернет', explain: 'Основы сетевых технологий.' };
+    }},
+    { id: 'security', min: 11, max: 11, gen(k) {
+      const data = [
+        ['Резервное копирование — это…', 'сохранение копий данных', ['удаление вирусов', 'сжатие диска', 'ускорение сети']],
+        ['Шифрование предназначено для…', 'защиты информации', ['увеличения объёма', 'поиска файлов', 'печати']],
+        ['Что делает антивирус?', 'обнаруживает и удаляет вредоносные программы', ['создаёт сайты', 'переводит тексты', 'рисует графики']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'code', vdata: {}, caption: 'Информационная безопасность', explain: 'Основные способы защиты данных.' };
+    }},
+    { id: 'graph', min: 9, max: 11, gen(k) {
+      const n = ri(4, 10);
+      if (k === 1) return { text: `Сколько рёбер у дерева с ${n} вершинами?`, correct: n - 1, wrongs: numWrongs(n - 1, k), visual: 'database', vdata: {}, caption: 'Графы', explain: 'У дерева с n вершинами n − 1 рёбер.' };
+      if (k === 2) return { text: `Сумма степеней вершин графа равна 12. Сколько рёбер?`, correct: 6, wrongs: ['12', '3', '24'], visual: 'database', vdata: {}, caption: 'Графы', explain: 'Сумма степеней равна удвоенному числу рёбер.' };
+      return { text: `Сколько рёбер у полного графа с 4 вершинами?`, correct: 6, wrongs: ['4', '8', '12'], visual: 'database', vdata: {}, caption: 'Графы', explain: 'Каждая пара вершин соединена ребром.' };
+    }},
+  ],
+
+  phys: [
+    { id: 'structure', min: 7, max: 7, gen(k) {
+      const data = [
+        ['Диффузия — это…', 'взаимное проникновение частиц', ['изменение агрегатного состояния', 'движение тепла', 'измерение массы']],
+        ['Какое состояние вещества имеет форму сосуда, но не объём?', 'жидкое', ['твёрдое', 'газообразное', 'плазма']],
+        ['Молекулы находятся…', 'в постоянном движении', ['в покое', 'только в жидкости', 'только в газе']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'density', vdata: {}, caption: 'Строение вещества', explain: 'Основы молекулярно-кинетических представлений.' };
+    }},
+    { id: 'thermal', min: 8, max: 8, gen(k) {
+      const m = ri(1, 5), dt = ri(5, 30), c = pick([420, 900, 2100]);
+      if (k === 1) return { text: 'Какая температура кипения воды при нормальном давлении?', correct: '100 °C', wrongs: ['0 °C', '50 °C', '373 °C'], visual: 'energy', vdata: {}, caption: 'Тепловые явления', explain: 'Вода кипит при 100 °C.' };
+      if (k === 2) return { text: `Чему равно количество теплоты для ${m} кг воды (c = 4200) при ΔT = ${dt} °C?`, correct: 4200 * m * dt, wrongs: numWrongs(4200 * m * dt, k), visual: 'energy', vdata: {}, caption: 'Количество теплоты', explain: 'Q = c·m·ΔT.' };
+      const data = ['Конвекция — это передача тепла…', 'потоками жидкости или газа', ['теплопроводностью', 'излучением', 'через вакуум']];
+      return { text: data[0], correct: data[1], wrongs: data[2], visual: 'energy', vdata: {}, caption: 'Теплопередача', explain: 'Конвекция — перенос тепла потоками вещества.' };
+    }},
+    { id: 'states', min: 8, max: 8, gen(k) {
+      const data = [
+        ['При плавлении кристаллического тела температура…', 'не меняется', ['повышается', 'понижается', 'скачет']],
+        ['Испарение — это…', 'парообразование с поверхности', ['кипение', 'конденсация', 'замерзание']],
+        ['Относительная влажность измеряется в…', 'процентах', ['градусах', 'паскалях', 'джоулях']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'density', vdata: {}, caption: 'Агрегатные состояния', explain: 'Особенности перехода вещества из состояния в состояние.' };
+    }},
+    { id: 'momentum', min: 9, max: 10, gen(k) {
+      const m = ri(2, 20), v = ri(2, 12);
+      if (k === 1) return { text: `Масса ${m} кг, скорость ${v} м/с. Найдите импульс (кг·м/с).`, correct: m * v, wrongs: numWrongs(m * v, k), visual: 'force', vdata: {}, caption: 'Импульс', explain: 'p = m·v.' };
+      if (k === 2) return { text: 'Закон сохранения импульса выполняется для системы…', correct: 'замкнутой', wrongs: ['незамкнутой', 'любой', 'только с трением'], visual: 'force', vdata: {}, caption: 'Импульс', explain: 'В замкнутой системе суммарный импульс сохраняется.' };
+      return { text: `Импульс тела ${m * v} кг·м/с, масса ${m} кг. Найдите скорость.`, correct: v, wrongs: numWrongs(v, k), visual: 'force', vdata: {}, caption: 'Импульс', explain: 'v = p / m.' };
+    }},
+    { id: 'magnetic', min: 11, max: 11, gen(k) {
+      const data = [
+        ['Единица магнитной индукции — …', 'тесла', ['ньютон', 'ампер', 'вольт']],
+        ['Магнитные силовые линии…', 'замкнуты', ['начаются и заканчиваются', 'пересекаются', 'параллельны всегда']],
+        ['Сила, действующая на проводник с током в магнитном поле — …', 'сила Ампера', ['сила Кулона', 'сила тяжести', 'сила трения']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'circuit', vdata: {}, caption: 'Магнитное поле', explain: 'Основные понятия магнитного поля.' };
+    }},
+    { id: 'induction', min: 11, max: 11, gen(k) {
+      const data = [
+        ['Явление электромагнитной индукции открыл…', 'Фарадей', ['Ньютон', 'Кулон', 'Ом']],
+        ['Правило Ленца определяет…', 'направление индукционного тока', ['величину тока', 'сопротивление', 'напряжение']],
+        ['Индуктивность измеряется в…', 'генри', ['фарадах', 'тесла', 'ом']],
+      ];
+      const d = data[k - 1];
+      return { text: d[0], correct: d[1], wrongs: d[2], visual: 'circuit', vdata: {}, caption: 'Электромагнитная индукция', explain: 'Закон Фарадея и правило Ленца.' };
+    }},
+    { id: 'waves', min: 11, max: 11, gen(k) {
+      const nu = pick([1, 2, 5]);
+      if (k === 1) return { text: 'Чему равна скорость электромагнитных волн в вакууме?', correct: '3·10⁸ м/с', wrongs: ['3·10⁵ м/с', '300 м/с', '3·10¹⁰ м/с'], visual: 'light', vdata: {}, caption: 'Электромагнитные волны', explain: 'Скорость равна скорости света.' };
+      if (k === 2) return { text: `Частота ${nu}·10⁶ Гц. Найдите длину волны (c = 3·10⁸ м/с).`, correct: `${300 / nu} м`, wrongs: [`${30 / nu} м`, `${3000 / nu} м`, `${3 / nu} м`], visual: 'light', vdata: {}, caption: 'Длина волны', explain: 'λ = c / ν.' };
+      return { text: 'Что используется для радиосвязи?', correct: 'электромагнитные волны', wrongs: ['звуковые волны', 'ультразвук', 'инфразвук'], visual: 'light', vdata: {}, caption: 'Радиосвязь', explain: 'Радиосвязь идёт на электромагнитных волнах.' };
+    }},
+  ],
+};
+
+Object.entries(EXTRA_TOPICS).forEach(([subject, list]) => TOPICS[subject].push(...list));
 
 /* ============================================================
    Состояние и DOM
@@ -490,7 +686,7 @@ function submitRegistration(e) {
 const diffLabel = id => DIFFICULTIES.find(d => d.id === id).label;
 const subjLabel = id => SUBJECTS[id]?.label || 'Микс предметов';
 function availableSubjects(grade) {
-  return Object.keys(TOPICS).filter(s => TOPICS[s].some(t => grade >= t.min && grade <= t.max));
+  return Object.keys(TOPICS).filter(s => topicsFor(grade, s).length > 0);
 }
 
 /* ---------- Экран настроек ---------- */
@@ -524,10 +720,46 @@ function renderSetup() {
     const subs = availableSubjects(cfg.grade).map(subjLabel).join(', ');
     els.setupHint.textContent = `Сложный уровень: вопросы смешивают предметы (${subs}), но только внутри ${cfg.grade} класса.`;
   } else if (cfg.subject === 'phys' && !availableSubjects(cfg.grade).includes('phys')) {
-    els.setupHint.textContent = 'Физика изучается с 7 класса — выберите другой класс или предмет.';
+    els.setupHint.textContent = 'Информатика и физика изучаются с 7 класса — выберите другой класс или предмет.';
   } else {
     els.setupHint.textContent = `Вопросы только по предмету «${subjLabel(cfg.subject)}» для ${cfg.grade} класса. Уровень: ${diffLabel(cfg.difficulty).toLowerCase()}.`;
   }
+}
+
+/* ---------- Ограничение тем по программе (середина 2-й четверти) ----------
+   Если для класса указан список — доступны только эти темы.
+   Формат: { math: { 5: ['arith','frac'], ... }, cs: {...}, phys: {...} } */
+const CUTOFF_TOPICS = {
+  math: {
+    5: ['arith', 'geom_basic', 'fraction_notion'],
+    6: ['arith', 'frac', 'percent', 'proportion'],
+    7: ['rational', 'power', 'geometry'],
+    8: ['sqrt', 'algfrac', 'quadprops'],
+    9: ['equation', 'quad', 'geometry', 'system'],
+    10: ['sqrt', 'abs', 'func_basics'],
+    11: ['func', 'exp', 'stereo'],
+  },
+  cs: {
+    7: ['bits', 'cs_basics'],
+    8: ['binary', 'logic'],
+    9: ['db', 'graph'],
+    10: ['binary', 'cs_info'],
+    11: ['network', 'security', 'graph'],
+  },
+  phys: {
+    7: ['speed', 'density', 'force', 'structure'],
+    8: ['thermal', 'states'],
+    9: ['speed', 'force', 'energy', 'momentum'],
+    10: ['speed', 'force', 'energy', 'momentum'],
+    11: ['magnetic', 'induction', 'waves'],
+  },
+};
+
+function topicsFor(grade, subject) {
+  let pool = TOPICS[subject].filter(t => grade >= t.min && grade <= t.max);
+  const allowed = CUTOFF_TOPICS?.[subject]?.[grade];
+  if (allowed) pool = pool.filter(t => allowed.includes(t.id));
+  return pool;
 }
 
 /* ---------- Генерация раунда ---------- */
@@ -539,7 +771,7 @@ function buildRound() {
     let subj, topic;
     do {
       subj = pick(subs);
-      const pool = TOPICS[subj].filter(t => cfg.grade >= t.min && cfg.grade <= t.max);
+      const pool = topicsFor(cfg.grade, subj);
       topic = pick(pool);
     } while (topic.id === lastTopic && guard++ < 30);
     lastTopic = topic.id;
@@ -550,7 +782,7 @@ function buildRound() {
 
 function buildQuestion(spec) {
   const topic = TOPICS[spec.subject].find(t => t.id === spec.topic);
-  const q = topic.gen(spec.difficulty);
+  const q = topic.gen(spec.difficulty, spec.grade);
   return { ...q, ...makeChoices(q.correct, q.wrongs), subject: spec.subject };
 }
 
