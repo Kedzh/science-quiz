@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Викторина «Наука в движении» — статья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f14; --card: rgba(20,24,35,.75); --border: rgba(255,255,255,.08);
+      --text: #e8eaf0; --muted: #8b90a0; --accent: #6c7cff; --accent2: #4ecdc4;
+      --math: #f59e42; --phys: #a78bfa;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; overflow-x:hidden; }
+    .glow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .glow i { position:absolute; border-radius:50%; filter:blur(90px); opacity:.22; animation:float 14s ease-in-out infinite; }
+    .glow i:nth-child(1){ width:420px;height:420px;background:var(--accent);top:-120px;right:-100px; }
+    .glow i:nth-child(2){ width:360px;height:360px;background:var(--accent2);top:45%;left:-140px;animation-delay:-5s; }
+    .glow i:nth-child(3){ width:300px;height:300px;background:var(--math);top:70%;right:10%;animation-delay:-9s; }
+    @keyframes float { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+    .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:48px 20px 80px; }
+    .kicker { font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent2); margin-bottom:14px; }
+    h1 { font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.15; letter-spacing:-1px; margin-bottom:18px;
+      background:linear-gradient(135deg,#fff,#b8c0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h2 { font-size:1.65rem; margin:48px 0 16px; letter-spacing:-.3px; }
+    h3 { font-size:1.15rem; margin:28px 0 10px; color:var(--accent2); }
+    p { color:#c7cbd6; margin-bottom:16px; }
+    .lead { font-size:1.15rem; color:var(--muted); max-width:720px; }
+    .hero-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; margin:32px 0;
+      backdrop-filter:blur(12px); box-shadow:0 24px 80px rgba(0,0,0,.35); }
+    .hero-card p:last-child { margin-bottom:0; }
+    a { color:var(--accent2); text-decoration:none; border-bottom:1px solid rgba(78,205,196,.35); }
+    a:hover { border-bottom-color:var(--accent2); }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#8b5cf6); color:#fff; border:0; font-family:inherit;
+      font-size:1rem; font-weight:600; cursor:pointer; text-decoration:none; border-bottom:0;
+      box-shadow:0 10px 30px rgba(108,124,255,.35); transition:transform .2s; margin-top:12px; }
+    .btn:hover { transform:translateY(-2px); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:24px 0; }
+    .tile { background:rgba(255,255,255,.035); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .tile strong { display:block; color:var(--text); margin-bottom:6px; }
+    .tile span { font-size:.9rem; color:var(--muted); }
+    figure { margin:28px 0; }
+    figure img { width:100%; border-radius:16px; border:1px solid var(--border); display:block;
+      box-shadow:0 18px 50px rgba(0,0,0,.4); }
+    figcaption { margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--muted); text-align:center; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .note { border-left:3px solid var(--math); padding:14px 18px; background:rgba(245,158,66,.07); border-radius:0 12px 12px 0; margin:22px 0; }
+    .note p { margin:0; }
+    ul { margin:12px 0 18px 22px; color:#c7cbd6; }
+    li { margin-bottom:8px; }
+    footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    @media (max-width:700px) { .wrap{padding:30px 14px 60px} .two{grid-template-columns:1fr} h2{font-size:1.35rem} .hero-card{padding:20px} }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="kicker">Как это сделано · 2026</p>
+    <h1>Викторина «Наука в движении»</h1>
+    <p class="lead">Математика, информатика и физика в одном раунде — с анимированными картинками, вопросами по программе класса и автоматической записью результатов в Google Таблицу.</p>
+
+    <div class="hero-card">
+      <p><strong>Сыграть:</strong> <a href="https://kedzh.github.io/science-quiz/">kedzh.github.io/science-quiz</a></p>
+      <p>Классы 5–11 · три уровня сложности · 10 вопросов за раунд · работает на телефоне.</p>
+      <a class="btn" href="https://kedzh.github.io/science-quiz/">Начать викторину →</a>
+    </div>
+
+    <h2>С чего всё началось</h2>
+    <p>Идея была простой: сделать викторину, где вопросы не просто текстовые, а сопровождаются маленькими анимациями — графиками, весами, битами, схемами. Но быстро выяснилось, что важнее другое: чтобы вопросы <em>соответствовали программе</em> и не забегали вперёд.</p>
+    <p>Поэтому перед настройкой генератора вопросов мы разобрали рабочие программы и календарно-тематические планирования по классам и ориентировались на середину второй четверти. Всё, что проходят позже, в викторину не попало.</p>
+
+    <figure>
+      <img src="screenshots/01-start.png" alt="Стартовый экран викторины">
+      <figcaption>Стартовый экран</figcaption>
+    </figure>
+
+    <h2>Регистрация и настройка раунда</h2>
+    <p>Сначала игрок вводит имя, фамилию и класс. Эти данные подписывают результат и уходят в таблицу — потом легко понять, кто и как ответил.</p>
+    <div class="two">
+      <figure><img src="screenshots/02-register.png" alt="Форма регистрации"><figcaption>Регистрация</figcaption></figure>
+      <figure><img src="screenshots/03-setup.png" alt="Настройки раунда"><figcaption>Выбор класса, предмета и сложности</figcaption></figure>
+    </div>
+
+    <div class="grid">
+      <div class="tile"><strong>Лёгкий</strong><span>Один предмет выбранного класса.</span></div>
+      <div class="tile"><strong>Средний</strong><span>Тот же предмет, более сложные задачи.</span></div>
+      <div class="tile"><strong>Сложный</strong><span>Микс предметов, но только внутри одного класса.</span></div>
+    </div>
+
+    <div class="note">
+      <p>Информатика и физика доступны с 7-го класса — так же, как в школе. В 5–6 остаётся математика.</p>
+    </div>
+
+    <h2>Как выглядит вопрос</h2>
+    <p>Каждый вопрос создаётся прямо в момент появления, поэтому раунды не повторяются. Справа или сверху — мини-визуализация: весы для уравнений, дроби, парабола, биты, логические элементы, электрическая цепь и так далее.</p>
+    <figure>
+      <img src="screenshots/04-quiz.png" alt="Экран вопроса с визуализацией">
+      <figcaption>Вопрос с анимированной визуализацией</figcaption>
+    </figure>
+
+    <h3>Никаких подсказок</h3>
+    <p>Мы специально убрали из картинок и подписей всё, что выдаёт ответ: числа, формулы, готовые константы. Пока ответ не выбран, на картинке только «?» — посмотреть можно идею, но не результат. Неправильные варианты тоже не несут паттерна: они случайно больше или меньше правильного.</p>
+    <figure>
+      <img src="screenshots/05-feedback.png" alt="Обратная связь после ответа">
+      <figcaption>После ответа — подсветка и короткое объяснение</figcaption>
+    </figure>
+
+    <h2>Результат и Google Таблица</h2>
+    <p>В конце раунда показывается счёт и разбор по предметам. Одновременно одна строка с данными игрока отправляется в Google Таблицу: дата, имя, фамилия, класс, предмет, сложность, счёт и всего вопросов.</p>
+    <figure>
+      <img src="screenshots/06-result.png" alt="Экран результата">
+      <figcaption>Экран результата</figcaption>
+    </figure>
+
+    <h2>Версия для телефона</h2>
+    <p>На небольшом экране визуализация уходит наверх, кнопки становятся на всю ширину, а поля ввода — 16 px, чтобы iOS не увеличивала масштаб. Играть с телефона так же удобно, как с компьютера.</p>
+    <div class="two">
+      <figure><img src="screenshots/09-mobile-quiz.png" alt="Вопрос на телефоне"><figcaption>Вопрос на телефоне</figcaption></figure>
+      <figure><img src="screenshots/10-mobile-result.png" alt="Результат на телефоне"><figcaption>Результат на телефоне</figcaption></figure>
+    </div>
+
+    <h2>Что в итоге</h2>
+    <ul>
+      <li>Вопросы проверены по рабочим программам и разбиты по классам и предметам.</li>
+      <li>Генератор даёт уникальные вопросы без повторов внутри раунда.</li>
+      <li>Нет подсказок до выбора ответа.</li>
+      <li>Результаты собираются в Google Таблицу.</li>
+      <li>Сайт опубликован на GitHub Pages и адаптирован под мобильные экраны.</li>
+    </ul>
+
+    <a class="btn" href="https://kedzh.github.io/science-quiz/">Попробовать викторину →</a>
+
+    <footer>Викторина «Наука в движении» · Математика · Информатика · Физика</footer>
+  </div>
+</body>
+</html>
